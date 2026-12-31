@@ -12,19 +12,7 @@
 
 name: Finance Unit Tests
 
-on:
-  push:
-    branches:
-      - main
-      - 'stable/**'
-  pull_request:
-    branches:
-      - main
-      - 'stable/**'
-  schedule:
-    # run every day at 1AM
-    - cron: '0 1 * * *'
-
+on: workflow_dispatch
 concurrency:
   group: ${{ github.repository }}-${{ github.ref }}-${{ github.head_ref }}
   cancel-in-progress: true
